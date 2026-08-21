@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX — Student Skill Exchange</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e8ebf2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .logo span {
+            color: #ec4899;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #667085;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            margin: 35px auto;
+            width: 90%;
+            max-width: 1250px;
+            background: linear-gradient(120deg, #713a49, #f58997, #9DF9EF);
+            border-radius: 28px;
+            padding: 55px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            right: -70px;
+            top: -80px;
+        }
+
+        .hero small {
+            color: #ddd6fe;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 44px;
+            max-width: 700px;
+            margin: 12px 0;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            color: #e0e7ff;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .primary-btn {
+            background: white;
+            color: #4338ca;
+            padding: 14px 22px;
+            border-radius: 12px;
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section {
+            margin: 45px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 27px;
+        }
+
+        .section-heading p {
+            color: #7a8496;
+            margin-top: 5px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8ebf2;
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin: 8px 0;
+        }
+
+        .stat-card p {
+            color: #7a8496;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            font-size: 22px;
+        }
+
+        /* ================= SKILL DNA ================= */
+
+        .dna-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8ebf2;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .skill {
+            margin: 20px 0;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress {
+            height: 9px;
+            background: #edf0f6;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+        }
+
+        .dna-circle {
+            width: 210px;
+            height: 210px;
+            margin: 15px auto;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, white 32%, transparent 33%),
+                conic-gradient(
+                    #6366f1 0deg 80deg,
+                    #ec4899 80deg 145deg,
+                    #06b6d4 145deg 220deg,
+                    #22c55e 220deg 285deg,
+                    #f59e0b 285deg 360deg
+                );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dna-inner {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ================= TEAM BUILDER ================= */
+
+        .team-builder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .project-input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #dfe3eb;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        .role {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            background: #f8f9fc;
+        }
+
+        .role-status {
+            font-size: 12px;
+            padding: 5px 9px;
+            border-radius: 20px;
+        }
+
+        .found {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .build-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 11px;
+        }
+
+        /* ================= MISSING PIECE ================= */
+
+        .alert-box {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+        }
+
+        .candidate {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .candidate:last-child {
+            border-bottom: none;
+        }
+
+        .candidate-left {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .candidate-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            color: #4338ca;
+        }
+
+        .match {
+            color: #16a34a;
+            font-weight: 800;
+        }
+
+        .invite {
+            padding: 8px 13px;
+            border-radius: 8px;
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        /* ================= OPPORTUNITIES ================= */
+
+        .opportunities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .opportunity {
+            background: white;
+            border: 1px solid #e8ebf2;
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .opportunity-top {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .match-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .opportunity h3 {
+            margin: 18px 0 7px;
+        }
+
+        .opportunity p {
+            color: #7a8496;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .opportunity-footer {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #667085;
+        }
+
+        /* ================= PROOF ================= */
+
+        .proof-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .proof-score {
+            font-size: 48px;
+            font-weight: 800;
+            color: #4f46e5;
+        }
+
+        .proof-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .verified {
+            color: #16a34a;
+            font-weight: 700;
+        }
+
+        /* ================= SKILL SWAP ================= */
+
+        .swap {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .swap-box {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fc;
+            border-radius: 15px;
+        }
+
+        .swap-arrow {
+            text-align: center;
+            font-size: 30px;
+            color: #6366f1;
+        }
+
+        /* ================= HEATMAP ================= */
+
+        .heatmap {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .heat {
+            padding: 25px 10px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .heat small {
+            display: block;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .h1 { background: #eef2ff; color: #4338ca; }
+        .h2 { background: #ddd6fe; color: #5b21b6; }
+        .h3 { background: #c4b5fd; color: #4c1d95; }
+        .h4 { background: #a78bfa; color: white; }
+        .h5 { background: #7c3aed; color: white; }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 60px;
+            background: #111827;
+            color: white;
+            padding: 35px 5%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #9ca3af;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .stats,
+            .opportunities {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dna-layout,
+            .team-builder,
+            .proof-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .hero {
+                padding: 35px 25px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stats,
+            .opportunities,
+            .heatmap {
+                grid-template-columns: 1fr;
+            }
+
+            .swap {
+                grid-template-columns: 1fr;
+            }
+
+            .swap-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        Campus<span>X</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#dna">Skill DNA</a></li>
+        <li><a href="#team">Build Team</a></li>
+        <li><a href="#opportunities">Opportunities</a></li>
+        <li><a href="#skillswap">Skill Swap</a></li>
+    </ul>
+
+    <div class="profile-mini">
+        <div class="avatar">TK</div>
+        <span>Tanu</span>
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <small>YOUR CAMPUS TALENT OS</small>
+
+    <h1>
+        Don't just find teammates.
+        Find your missing piece.
+    </h1>
+
+    <p>
+        CampusX connects students through skills, proof of work,
+        interests and availability to create stronger teams and
+        discover opportunities that actually fit.
+    </p>
+
+    <div class="hero-buttons">
+
+        <button class="primary-btn">
+            🚀 Build My Team
+        </button>
+
+        <button class="secondary-btn">
+            Explore Opportunities
+        </button>
+
+    </div>
+
+</section>
+
+
+<div class="container">
+
+
+<!-- ================= STATS ================= -->
+
+<section class="section">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <h3>87%</h3>
+            <p>Skill Confidence</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🤝</div>
+            <h3>92%</h3>
+            <p>Team Compatibility</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚀</div>
+            <h3>14</h3>
+            <p>Recommended Opportunities</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <h3>91%</h3>
+            <p>Collaboration Score</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILL DNA ================= -->
+
+<section class="section" id="dna">
+
+    <div class="section-heading">
+        <h2>🧬 Your Skill DNA</h2>
+        <p>Your skills, interests and collaboration strengths — all in one profile.</p>
+    </div>
+
+    <div class="dna-layout">
+
+        <div class="card">
+
+            <h3>Skill Strength</h3>
+
+            <div class="skill">
+
+                <div class="skill-header">
+                    <span>Frontend Development</span>
+                    <span>82%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:82%"></span>
+                </div>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-header">
+                    <span>UI / UX Design</span>
+                    <span>74%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:74%"></span>
+                </div>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-header">
+                    <span>C Programming</span>
+                    <span>78%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:78%"></span>
+                </div>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-header">
+                    <span>Communication</span>
+                    <span>86%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:86%"></span>
+                </div>
+
+            </div>
+
+
+            <div class="tags">
+
+                <span class="tag">Web Development</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">AI</span>
+                <span class="tag">Design</span>
+                <span class="tag">Hackathons</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>DNA Overview</h3>
+
+            <div class="dna-circle">
+
+                <div class="dna-inner">
+                    Tanu's<br>Skill DNA
+                </div>
+
+            </div>
+
+            <p style="text-align:center;color:#7a8496;">
+                Creative + Technical
+                <br>
+                Collaboration Style
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BUILD TEAM ================= -->
+
+<section class="section" id="team">
+
+    <div class="section-heading">
+
+        <h2>🚀 Build My Team</h2>
+
+        <p>
+            Tell us what you want to build.
+            We'll identify the roles your team needs.
+        </p>
+
+    </div>
+
+
+    <div class="team-builder">
+
+        <div class="card">
+
+            <h3>Project Details</h3>
+
+            <input
+                class="project-input"
+                type="text"
+                value="AI Powered Campus Assistant"
+                placeholder="Project name"
+            >
+
+            <textarea
+                class="project-input"
+                rows="5"
+                placeholder="Describe your project..."
+            >An AI assistant that helps students manage classes, attendance, events and campus opportunities.</textarea>
+
+            <button class="build-btn">
+                ✨ Generate Ideal Team
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Required Team Structure</h3>
+
+            <div class="role">
+
+                <span>🎨 UI/UX Designer</span>
+
+                <span class="role-status found">
+                    FOUND
+                </span>
+
+            </div>
+
+
+            <div class="role">
+
+                <span>💻 Frontend Developer</span>
+
+                <span class="role-status found">
+                    FOUND
+                </span>
+
+            </div>
+
+
+            <div class="role">
+
+                <span>🤖 AI / ML Developer</span>
+
+                <span class="role-status found">
+                    FOUND
+                </span>
+
+            </div>
+
+
+            <div class="role">
+
+                <span>⚙️ Backend Developer</span>
+
+                <span class="role-status missing">
+                    MISSING
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MISSING PIECE ================= -->
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="alert-box">
+
+            ⚠️ <strong>Team Gap Detected</strong>
+
+            <br>
+
+            Your project is missing a
+            <strong>Backend Developer.</strong>
+
+            We found 12 students who match this role.
+
+        </div>
+
+
+        <h3>🎯 Your Missing Piece</h3>
+
+
+        <div class="candidate">
+
+            <div class="candidate-left">
+
+                <div class="candidate-avatar">
+                    AR
+                </div>
+
+                <div>
+
+                    <strong>Aarav Raj</strong>
+
+                    <p style="font-size:12px;color:#7a8496;">
+                        Node.js • MongoDB • Express
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="match">
+                96%
+            </span>
+
+            <button class="invite">
+                Invite
+            </button>
+
+        </div>
+
+
+        <div class="candidate">
+
+            <div class="candidate-left">
+
+                <div class="candidate-avatar">
+                    RS
+                </div>
+
+                <div>
+
+                    <strong>Riya Sharma</strong>
+
+                    <p style="font-size:12px;color:#7a8496;">
+                        Django • PostgreSQL • APIs
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="match">
+                93%
+            </span>
+
+            <button class="invite">
+                Invite
+            </button>
+
+        </div>
+
+
+        <div class="candidate">
+
+            <div class="candidate-left">
+
+                <div class="candidate-avatar">
+                    AK
+                </div>
+
+                <div>
+
+                    <strong>Aditya Kumar</strong>
+
+                    <p style="font-size:12px;color:#7a8496;">
+                        Firebase • Node.js • REST API
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="match">
+                89%
+            </span>
+
+            <button class="invite">
+                Invite
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OPPORTUNITY RADAR ================= -->
+
+<section class="section" id="opportunities">
+
+    <div class="section-heading">
+
+        <h2>📡 Opportunity Radar</h2>
+
+        <p>
+            Opportunities ranked according to your Skill DNA.
+        </p>
+
+    </div>
+
+
+    <div class="opportunities">
+
+        <div class="opportunity">
+
+            <div class="opportunity-top">
+
+                <span>🏆 Hackathon</span>
+
+                <span class="match-badge">
+                    94% MATCH
+                </span>
+
+            </div>
+
+            <h3>AI Campus Challenge</h3>
+
+            <p>
+                Build innovative AI solutions for
+                education and student life.
+            </p>
+
+            <div class="opportunity-footer">
+
+                <span>📅 Sep 12</span>
+                <span>👥 Team of 3–5</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="opportunity">
+
+            <div class="opportunity-top">
+
+                <span>💼 Internship</span>
+
+                <span class="match-badge">
+                    91% MATCH
+                </span>
+
+            </div>
+
+            <h3>Frontend Developer Intern</h3>
+
+            <p>
+                React, JavaScript and UI development
+                for an EdTech startup.
+            </p>
+
+            <div class="opportunity-footer">
+
+                <span>📅 Apply by Sep 5</span>
+                <span>💰 Paid</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="opportunity">
+
+            <div class="opportunity-top">
+
+                <span>🚀 Competition</span>
+
+                <span class="match-badge">
+                    88% MATCH
+                </span>
+
+            </div>
+
+            <h3>Smart India Innovation Challenge</h3>
+
+            <p>
+                Solve real-world problems using
+                technology and innovation.
+            </p>
+
+            <div class="opportunity-footer">
+
+                <span>📅 Sep 20</span>
+                <span>🏆 ₹1L Prize</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROOF OF SKILL ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <h2>🔐 Proof of Skill</h2>
+
+        <p>
+            Because claiming a skill isn't the same as proving it.
+        </p>
+
+    </div>
+
+
+    <div class="proof-layout">
+
+        <div class="card">
+
+            <p>Python Skill Confidence</p>
+
+            <div class="proof-score">
+                87%
+            </div>
+
+            <p style="color:#7a8496;">
+                Based on verified evidence
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="proof-item">
+
+                <span>GitHub Projects</span>
+
+                <span class="verified">
+                    ✓ Verified
+                </span>
+
+            </div>
+
+            <div class="proof-item">
+
+                <span>Python Certificate</span>
+
+                <span class="verified">
+                    ✓ Verified
+                </span>
+
+            </div>
+
+            <div class="proof-item">
+
+                <span>Peer Endorsements</span>
+
+                <span class="verified">
+                    8 endorsements
+                </span>
+
+            </div>
+
+            <div class="proof-item">
+
+                <span>Completed Challenges</span>
+
+                <span class="verified">
+                    14
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILL SWAP ================= -->
+
+<section class="section" id="skillswap">
+
+    <div class="section-heading">
+
+        <h2>🔄 Skill Swap</h2>
+
+        <p>
+            Learn something new by teaching something you already know.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="swap">
+
+            <div class="swap-box">
+
+                <div style="font-size:30px;">
+                    🎨
+                </div>
+
+                <strong>
+                    You teach
+                </strong>
+
+                <h3>
+                    Figma
+                </h3>
+
+            </div>
+
+
+            <div class="swap-arrow">
+                ⇄
+            </div>
+
+
+            <div class="swap-box">
+
+                <div style="font-size:30px;">
+                    🐍
+                </div>
+
+                <strong>
+                    You learn
+                </strong>
+
+                <h3>
+                    Python
+                </h3>
+
+            </div>
+
+        </div>
+
+        <p style="text-align:center;margin-top:20px;color:#667085;">
+            🔥 6 students are currently looking for Figma
+            and can teach Python.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COLLABORATION SCORE ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <h2>⭐ Collaboration Reputation</h2>
+
+        <p>
+            Your reputation is based on how you actually work in teams.
+        </p>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>91%</h3>
+
+            <p>
+                Overall Collaboration
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>94%</h3>
+
+            <p>
+                Deadline Consistency
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>88%</h3>
+
+            <p>
+                Teamwork
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>93%</h3>
+
+            <p>
+                Task Completion
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CAMPUS HEATMAP ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <h2>🔥 Campus Skill Heatmap</h2>
+
+        <p>
+            See which skills are in demand across your campus.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="heatmap">
+
+            <div class="heat h5">
+                Web Dev
+                <small>72 students</small>
+            </div>
+
+            <div class="heat h4">
+                AI / ML
+                <small>38 students</small>
+            </div>
+
+            <div class="heat h3">
+                UI / UX
+                <small>31 students</small>
+            </div>
+
+            <div class="heat h2">
+                Data Science
+                <small>24 students</small>
+            </div>
+
+            <div class="heat h1">
+                Cybersecurity
+                <small>19 students</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="hero" style="margin-bottom:60px;">
+
+    <small>YOUR NEXT OPPORTUNITY IS WAITING</small>
+
+    <h1>
+        Find your people.
+        Build something meaningful.
+    </h1>
+
+    <p>
+        Discover teammates, prove your skills,
+        exchange knowledge and find opportunities
+        built around what you can actually do.
+    </p>
+
+    <div class="hero-buttons">
+
+        <button class="primary-btn">
+            🚀 Build My Team
+        </button>
+
+        <button class="secondary-btn">
+            🧬 View My Skill DNA
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<footer>
+
+    <strong>CampusX</strong>
+
+    <p>
+        Student Skill & Opportunity Exchange
+    </p>
+
+    <p>
+        Built for students. Powered by collaboration.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
